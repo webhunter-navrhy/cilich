@@ -29,7 +29,7 @@
       </ol>
     </div>
     <figure class="cesta-foto">
-      {{ img('cesta.jpg', 'Cesta parkem v Teplicích, která vede branou dál', sizes='(max-width: 52rem) 92vw, 30vw') }}
+      {{ img('cesta.jpg', 'Cesta parkem v Teplicích, která vede branou dál', sizes='(max-width: 52rem) 70vw, 30vw') }}
       <figcaption>Správná cesta s makléřem z Teplic</figcaption>
     </figure>
   </div>
@@ -77,11 +77,11 @@
       <h2>Teplicko je můj domov</h2>
       <p>{{ data.obsah.o_mne }}</p>
     </div>
-    <figure class="omne-foto">{{ img('t-ulice.jpg', 'Rozkvetlá ulice v Teplicích', sizes='(max-width: 52rem) 92vw, 30vw') }}</figure>
+    <figure class="omne-foto">{{ img('t-ulice.jpg', 'Rozkvetlá ulice v Teplicích', sizes='(max-width: 52rem) 70vw, 30vw') }}</figure>
   </div>
   <div class="mozaika wrap">
     {% for f in [('t-letecky.jpg','Lázeňské Teplice z výšky','a'),('t-podzim.jpg','Altán v podzimním parku','b'),('t-namesti.jpg','Náměstí za slunečného dne','c'),('t-vecer.jpg','Park a lázně za soumraku','d'),('t-hvezdarna.jpg','Pohled na Teplicko z výšky','e'),('t-jaro.jpg','Jaro na náměstí, tulipány před domy','f'),('t-fontana.jpg','Osvětlená fontána večer','g')] %}
-    <figure class="m-{{ f[2] }}">{{ img(f[0], f[1], sizes='(max-width: 52rem) 92vw, 40vw') }}</figure>
+    <figure class="m-{{ f[2] }}">{{ img(f[0], f[1], sizes='(max-width: 52rem) 60vw, 40vw') }}</figure>
     {% endfor %}
   </div>
 </section>
