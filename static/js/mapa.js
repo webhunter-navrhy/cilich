@@ -5,15 +5,17 @@
   if (!el || !zdroj || !window.L) return;
   var body = JSON.parse(zdroj.textContent);
   var mapa = L.map(el, { scrollWheelZoom: false, zoomControl: true, attributionControl: true, tap: true });
+  var jadro = L.latLngBounds(body.filter(function (b) { return b.la > 50.4 && b.la < 50.95 && b.lo > 13.5 && b.lo < 14.4; }).map(function (b) { return [b.la, b.lo]; }));
+  // pohled nastavit dřív než dlaždice, ať se nenačítají dvakrát
+  if (jadro.isValid()) mapa.fitBounds(jadro, { padding: [24, 24], animate: false }); else mapa.setView([50.66, 13.92], 10, { animate: false });
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 17, subdomains: 'abcd',
+    maxZoom: 17,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
   }).addTo(mapa);
-  mapa.setView([50.66, 13.92], 10);
 
   function ikonaShluku(sh) {
     var n = sh.getChildCount();
-    var v = n < 10 ? 34 : n < 50 ? 44 : 56;
+    var v = n < 10 ? 40 : n < 50 ? 44 : 56;
     return L.divIcon({ html: '<span>' + n + '</span>', className: 'shluk', iconSize: [v, v] });
   }
   var tecka = L.divIcon({ className: 'tecka', iconSize: [16, 16] });
@@ -33,8 +35,6 @@
   }
   ukaz('');
   vrstva.addTo(mapa);
-  var jadro = L.latLngBounds(body.filter(function (b) { return b.la > 50.4 && b.la < 50.95 && b.lo > 13.5 && b.lo < 14.4; }).map(function (b) { return [b.la, b.lo]; }));
-  if (jadro.isValid()) mapa.fitBounds(jadro, { padding: [24, 24] });
 
   // kolečko myši až po kliknutí do mapy (stránka se při scrollu nezasekne)
   mapa.on('click', function () { mapa.scrollWheelZoom.enable(); });
