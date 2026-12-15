@@ -132,3 +132,53 @@ a[href^="mailto:"]{display:inline-block;padding:10px 0;min-height:44px;box-sizin
 @media (min-width:52.01rem){.hero-grid{grid-template-columns:1fr 1fr}.hero .portret{max-height:none}.hero .portret img{max-height:none;height:auto;width:100%}}
 @media (max-width:52rem){.hero-grid{display:flex;flex-direction:column}.hero .portret{order:-1;margin:0 -1rem;aspect-ratio:4/4.2}}
 .omne{max-width:none}
+
+/* 15. 12. 2026: fotky od fotografa, panorama, mapa obchodů, mozaika Teplicka */
+.cesta-foto{margin:0;justify-self:end;width:100%;max-width:24rem;position:relative}
+.cesta-foto img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:52% 60%;border-radius:.3rem}
+.cesta-foto figcaption{font-family:var(--head);font-size:1.15rem;line-height:1.3;color:var(--ink);margin-top:1rem;padding-left:1rem;border-left:3px solid var(--accent)}
+@media (max-width:52rem){.cesta-foto{max-width:none;justify-self:stretch;margin-top:1rem}.cesta-foto img{aspect-ratio:4/3}}
+.panorama{position:relative;color:#fff;min-height:clamp(22rem,52vw,40rem);display:flex;align-items:flex-end;overflow:hidden;background:#1c2b36}
+.panorama img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.panorama::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(18,29,37,.82) 0%,rgba(18,29,37,.25) 45%,rgba(18,29,37,0) 70%)}
+.panorama-text{position:relative;z-index:1;padding-bottom:clamp(2.5rem,6vw,4.5rem);width:100%}
+.panorama .velka{color:#fff;max-width:44rem;text-shadow:0 1px 18px rgba(0,0,0,.35)}
+.mapa-hlava{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:end}
+.mapa-cisla{display:flex;gap:clamp(1.25rem,3vw,2.5rem);margin:0;justify-content:flex-end}
+.mapa-cisla div{display:flex;flex-direction:column-reverse}
+.mapa-cisla dd{margin:0;font-family:var(--head);font-size:clamp(2.2rem,1.5rem + 2.4vw,3.4rem);line-height:1;color:var(--accent)}
+.mapa-cisla dt{font-size:.9rem;color:var(--muted);margin-top:.4rem}
+.mapa-filtr{display:flex;flex-wrap:wrap;gap:.6rem;margin:2.5rem 0 1.25rem}
+.chip{min-height:2.75rem;padding:0 1.1rem;border:1px solid var(--line);background:rgba(255,255,255,.55);border-radius:2rem;font-weight:600;font-size:.95rem;color:var(--ink);display:inline-flex;align-items:center;gap:.45rem}
+.chip span{font-weight:400;color:var(--muted);font-size:.85rem}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#f4eee2}
+.chip[aria-pressed=true] span{color:#cfc3ab}
+.mapa-ram{border-radius:.4rem;overflow:hidden;border:1px solid var(--line);background:#e9e1d0}
+.mapa-obchodu{height:clamp(26rem,62vh,40rem);width:100%}
+.mapa-obchodu .leaflet-tile-pane{filter:sepia(.38) saturate(.62) contrast(.94) brightness(1.04)}
+.mapa-noscript{padding:2rem}
+.tecka{background:var(--accent);border:3px solid #fff;border-radius:50%;box-shadow:0 1px 4px rgba(28,43,54,.35)}
+.shluk{background:rgba(180,71,43,.9);color:#fff;border-radius:50%;display:flex!important;align-items:center;justify-content:center;font-weight:600;font-size:.9rem;box-shadow:0 0 0 6px rgba(180,71,43,.22),0 2px 8px rgba(28,43,54,.3)}
+.leaflet-container{font-family:var(--body)}
+.leaflet-popup-content{font-size:.95rem;line-height:1.45;margin:.8rem 1rem}
+.leaflet-popup-content strong{font-family:var(--head);font-weight:400;font-size:1.05rem}
+.leaflet-popup-content span{color:var(--muted)}
+.mapa-pozn{font-size:.9rem;color:var(--muted);margin-top:1rem}
+.mapa-top{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;margin-top:1.75rem!important}
+.mapa-top li{font-size:1rem;color:var(--muted)}
+.mapa-top strong{font-family:var(--head);font-weight:400;color:var(--ink);font-size:1.25rem;margin-right:.2rem}
+.omne-foto{margin:0;justify-self:end;width:100%;max-width:22rem}
+.omne-foto img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:.3rem}
+.mozaika{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(9rem,15vw,13rem);gap:clamp(.5rem,1.2vw,1rem);margin-top:clamp(3rem,7vw,5rem)}
+.mozaika figure{margin:0;overflow:hidden;border-radius:.3rem;background:#e9e1d0}
+.mozaika img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.mozaika figure:hover img{transform:scale(1.04)}
+.m-a{grid-column:span 3;grid-row:span 2}.m-b{grid-column:span 3}.m-c{grid-column:span 3}
+.m-d{grid-column:span 2;grid-row:span 2}.m-e{grid-column:span 2;grid-row:span 2}.m-f{grid-column:span 2}.m-g{grid-column:span 2}
+@media (max-width:52rem){.mapa-hlava{grid-template-columns:1fr}.mapa-cisla{justify-content:flex-start}.omne-foto{max-width:none}.omne-foto img{aspect-ratio:4/3}
+.mozaika{grid-template-columns:repeat(2,1fr);grid-auto-rows:9.5rem}.m-a{grid-column:span 2;grid-row:span 2}.m-b,.m-c,.m-f,.m-g{grid-column:span 1;grid-row:span 1}.m-d,.m-e{grid-column:span 1;grid-row:span 2}
+.mapa-obchodu{height:28rem}}
+@media (prefers-reduced-motion:reduce){.mozaika img{transition:none}}
+
+.wrap.omne{max-width:72rem}

@@ -1,6 +1,7 @@
 {% extends "_base.html" %}
 {% set titulek = 'Jan Cilich – realitní makléř v Teplicích a Ústí nad Labem' %}
 {% set cesta = '' %}
+{% block head %}<link rel="stylesheet" href="{{ asset('vendor/leaflet.css') }}">{% endblock %}
 {% block obsah %}
 <section class="hero">
   <div class="wrap hero-grid">
@@ -27,21 +28,47 @@
         {% endfor %}
       </ol>
     </div>
-    <svg class="cesta" viewBox="0 0 320 560" role="img" aria-label="Klikatá cesta, která vede k domu">
-      <title>Správná cesta s makléřem z Teplic</title>
-      <circle cx="238" cy="70" r="34" fill="#e7c9a0" opacity=".7"/>
-      <path d="M0 470 Q90 400 170 430 T320 380 V560 H0Z" fill="#e4dac4"/>
-      <path d="M0 520 Q120 450 200 490 T320 450 V560 H0Z" fill="#d9cdb2"/>
-      <path d="M72 560 C20 470 250 470 150 380 C60 305 250 290 170 215 C130 180 190 160 200 150" fill="none" stroke="#1c2b36" stroke-width="46" stroke-linecap="round" opacity=".92"/>
-      <path d="M72 560 C20 470 250 470 150 380 C60 305 250 290 170 215 C130 180 190 160 200 150" fill="none" stroke="#f4eee2" stroke-width="3" stroke-dasharray="3 14" stroke-linecap="round"/>
-      <g transform="translate(176 92)">
-        <path d="M0 40 L30 12 L60 40 V82 H0Z" fill="#b4472b"/>
-        <path d="M-6 42 L30 8 L66 42" fill="none" stroke="#1c2b36" stroke-width="5" stroke-linejoin="round"/>
-        <rect x="24" y="56" width="14" height="26" fill="#f4eee2"/>
-        <rect x="8" y="48" width="11" height="11" fill="#f4eee2"/>
-      </g>
-    </svg>
+    <figure class="cesta-foto">
+      {{ img('cesta.jpg', 'Cesta parkem v Teplicích, která vede branou dál', sizes='(max-width: 52rem) 92vw, 30vw') }}
+      <figcaption>Správná cesta s makléřem z Teplic</figcaption>
+    </figure>
   </div>
+</section>
+
+<section class="panorama" aria-label="Teplicko">
+  {{ img('panorama.jpg', 'Teplice při západu slunce, v pozadí Krušné hory', sizes='100vw') }}
+  <div class="panorama-text wrap">
+    <p class="velka">Za 12 let přes {{ data.prodeje.pocet }} obchodů. Každý z nich má na mapě svou tečku.</p>
+  </div>
+</section>
+
+<section class="sekce svetla" id="mapa">
+  <div class="wrap">
+    <div class="mapa-hlava">
+      <div>
+        <h2>Mapa mých obchodů</h2>
+        <p class="uvod">Byty, domy, pozemky i chaty, které jsem od roku {{ data.prodeje.od }} prodal nebo pronajal. Nejvíc na Teplicku a v Ústí nad Labem, ale i dál, kam mě klienti pozvali.</p>
+      </div>
+      <dl class="mapa-cisla">
+        <div><dt>obchodů</dt><dd>{{ data.prodeje.pocet }}</dd></div>
+        <div><dt>obcí a měst</dt><dd>{{ data.prodeje.obci }}</dd></div>
+        <div><dt>let praxe</dt><dd>12</dd></div>
+      </dl>
+    </div>
+    <div class="mapa-filtr" role="group" aria-label="Filtrovat podle typu">
+      <button type="button" class="chip" aria-pressed="true" data-typ="">Vše <span>{{ data.prodeje.pocet }}</span></button>
+      {% for k in data.prodeje.kategorie %}<button type="button" class="chip" aria-pressed="false" data-typ="{{ k.id }}">{{ k.nazev }} <span>{{ k.pocet }}</span></button>{% endfor %}
+    </div>
+    <div class="mapa-ram">
+      <div id="mapa-obchodu" class="mapa-obchodu" role="region" aria-label="Mapa prodaných a pronajatých nemovitostí"></div>
+      <noscript><p class="mapa-noscript">Mapa potřebuje zapnutý JavaScript.</p></noscript>
+    </div>
+    <p class="mapa-pozn">Tečky ukazují ulici nebo čtvrť, ne přesný dům. Soukromí klientů je pro mě samozřejmost.</p>
+    <ol class="mapa-top" role="list">
+      {% for m in data.prodeje.mesta %}<li><strong>{{ m.pocet }}</strong> {{ m.nazev }}</li>{% endfor %}
+    </ol>
+  </div>
+  <script type="application/json" id="prodeje-data">{{ data.prodeje.body|tojson }}</script>
 </section>
 
 <section class="sekce" id="omne">
@@ -50,27 +77,14 @@
       <h2>Teplicko je můj domov</h2>
       <p>{{ data.obsah.o_mne }}</p>
     </div>
-    <svg class="mapka" viewBox="0 0 320 260" role="img" aria-labelledby="mt"><title id="mt">Mapa: Teplice a Ústí nad Labem</title>
-      <path d="M20 190 C70 150 90 170 130 130 S210 120 250 70 S290 50 300 30" fill="none" stroke="#1c2b36" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12" opacity=".35"/>
-      <path d="M10 215 C80 190 120 225 190 205 S280 215 312 190" fill="none" stroke="#cfc3ab" stroke-width="10" stroke-linecap="round"/>
-      <circle cx="130" cy="130" r="13" fill="#b4472b"/><circle cx="130" cy="130" r="5" fill="#f4eee2"/>
-      <text x="150" y="126" font-size="17" font-family="serif" fill="#1c2b36">Teplice</text>
-      <circle cx="262" cy="64" r="8" fill="#1c2b36"/>
-      <text x="196" y="48" font-size="15" font-family="serif" fill="#1c2b36">Ústí nad Labem</text>
-    </svg>
+    <figure class="omne-foto">{{ img('t-ulice.jpg', 'Rozkvetlá ulice v Teplicích', sizes='(max-width: 52rem) 92vw, 30vw') }}</figure>
+  </div>
+  <div class="mozaika wrap">
+    {% for f in [('t-letecky.jpg','Lázeňské Teplice z výšky','a'),('t-podzim.jpg','Altán v podzimním parku','b'),('t-namesti.jpg','Náměstí za slunečného dne','c'),('t-vecer.jpg','Park a lázně za soumraku','d'),('t-hvezdarna.jpg','Pohled na Teplicko z výšky','e'),('t-jaro.jpg','Jaro na náměstí, tulipány před domy','f'),('t-fontana.jpg','Osvětlená fontána večer','g')] %}
+    <figure class="m-{{ f[2] }}">{{ img(f[0], f[1], sizes='(max-width: 52rem) 92vw, 40vw') }}</figure>
+    {% endfor %}
   </div>
 </section>
-
-{% if data.obsah.prodane %}
-<section class="sekce svetla" id="prodane">
-  <div class="wrap">
-    <h2>Prodané nemovitosti</h2>
-    <ul class="prodane" role="list">
-      {% for n in data.obsah.prodane %}<li>{{ n.misto }}{% if n.popis %} – {{ n.popis }}{% endif %}</li>{% endfor %}
-    </ul>
-  </div>
-</section>
-{% endif %}
 
 <section class="sekce svetla" id="odkazy">
   <div class="wrap">
@@ -91,4 +105,7 @@
     {% include "_formular.html" %}
   </div>
 </section>
+<script src="{{ asset('vendor/leaflet.js') }}" defer></script>
+<script src="{{ asset('vendor/leaflet.markercluster.js') }}" defer></script>
+<script src="{{ asset('js/mapa.js') }}" defer></script>
 {% endblock %}
