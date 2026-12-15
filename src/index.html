@@ -4,6 +4,7 @@
 {% block head %}<link rel="stylesheet" href="{{ asset('vendor/leaflet.css') }}">{% endblock %}
 {% block obsah %}
 <section class="hero">
+  <div class="hero-pozadi" aria-hidden="true">{{ img('cesta.jpg', '', sizes='(max-width: 52rem) 100vw, 60vw', eager=False) }}</div>
   <div class="wrap hero-grid">
     <div class="hero-text">
       <p class="predtitul">Realitní makléř · Teplice</p>
@@ -14,7 +15,7 @@
         <a class="btn btn-linka" href="#pribeh">Jak pracuji</a>
       </div>
     </div>
-    <figure class="portret">{{ img('portret_hero.jpg', 'Jan Cilich, realitní makléř z Teplic', sizes='(max-width: 52rem) 80vw, 40vw') }}</figure>
+    <figure class="portret">{{ img('portret_vystrizek.png', 'Jan Cilich, realitní makléř z Teplic', sizes='(max-width: 52rem) 90vw, 40vw', eager=True) }}</figure>
   </div>
 </section>
 
@@ -29,7 +30,7 @@
       </ol>
     </div>
     <figure class="cesta-foto">
-      {{ img('cesta.jpg', 'Cesta parkem v Teplicích, která vede branou dál', sizes='(max-width: 52rem) 70vw, 30vw') }}
+      {{ img('cesta-vecer.jpg', 'Rozsvícená cesta parkem za soumraku', sizes='(max-width: 52rem) 70vw, 30vw') }}
       <figcaption>Správná cesta s makléřem z Teplic</figcaption>
     </figure>
   </div>
@@ -86,9 +87,18 @@
   </div>
 </section>
 
+<section class="sekce oceneni-sekce" id="oceneni">
+  <div class="wrap">
+    <h2>Ocenění</h2>
+    <ul class="oceneni" role="list">
+      {% for o in data.obsah.oceneni %}<li><figure>{{ img(o.img, '', sizes='10rem') }}<figcaption><strong>{{ o.nazev }}</strong><span>{{ o.pozn }}</span></figcaption></figure></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
 <section class="sekce svetla" id="odkazy">
   <div class="wrap">
-    <h2>Najdete mě i tady</h2>
+    <h2>Recenze a kde mě najdete</h2>
         <ul class="odkazy" role="list">
       {% for o in data.obsah.odkazy %}<li><a href="{{ o.href }}" target="_blank" rel="noopener">{{ o.text }}</a></li>{% endfor %}
     </ul>

@@ -19,9 +19,14 @@
  "reference": [],
  "odkazy": [
   {
-   "text": "Profil a nabídka nemovitostí",
+   "text": "Recenze na Googlu",
+   "href": "https://www.google.com/search?q=Jan+Cilich+Certifikovan%C3%BD+realitn%C3%AD+makl%C3%A9%C5%99+RE%2FMAX+G8+Reality",
+   "pozn": "hodnocení klientů"
+  },
+  {
+   "text": "Reference klientů na REMAX",
    "href": "https://www.remax-czech.cz/reality/re-max-g8-reality-6/jan-cilich/",
-   "pozn": "nabídka nemovitostí a prodané nemovitosti"
+   "pozn": "profil, reference a nabídka nemovitostí"
   },
   {
    "text": "Instagram",
@@ -44,5 +49,32 @@
    "pozn": "cilich.jan"
   }
  ],
- "prodane": []
+ "prodane": [],
+ "oceneni": [
+  {
+   "img": "oceneni-hall-of-fame.png",
+   "nazev": "Hall of Fame",
+   "pozn": "REMAX Česká republika, duben 2026"
+  },
+  {
+   "img": "oceneni-100-procent.png",
+   "nazev": "100% Club",
+   "pozn": "REMAX"
+  },
+  {
+   "img": "oceneni-makler-silver.png",
+   "nazev": "Certifikovaný makléř Silver",
+   "pozn": "REMAX"
+  },
+  {
+   "img": "oceneni-10-let.png",
+   "nazev": "10 let v síti REMAX",
+   "pozn": "REMAX Česká republika"
+  },
+  {
+   "img": "oceneni-aukcni-specialista.png",
+   "nazev": "Certifikovaný aukční specialista",
+   "pozn": "REMAX Česká republika"
+  }
+ ]
 }
