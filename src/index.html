@@ -4,7 +4,10 @@
 {% block head %}<link rel="stylesheet" href="{{ asset('vendor/leaflet.css') }}">{% endblock %}
 {% block obsah %}
 <section class="hero">
-  <div class="hero-pozadi" aria-hidden="true">{{ img('cesta.jpg', '', sizes='(max-width: 52rem) 100vw, 60vw', eager=False) }}</div>
+  <div class="hero-pozadi" aria-hidden="true">
+    <div class="hp-ostra">{{ img('cesta-hero.jpg', '', sizes='(max-width: 52rem) 100vw, 75vw', eager=True) }}</div>
+    <div class="hp-rozmazana">{{ img('cesta-hero.jpg', '', sizes='(max-width: 52rem) 100vw, 75vw', eager=True) }}</div>
+  </div>
   <div class="wrap hero-grid">
     <div class="hero-text">
       <p class="predtitul">Realitní makléř · Teplice</p>
@@ -12,7 +15,7 @@
       <p class="hero-pod">{{ data.obsah.motto2 }}</p>
       <div class="tlacitka">
         <a class="btn" href="#kontakt">Chci odhad ceny zdarma</a>
-        <a class="btn btn-linka" href="#pribeh">Jak pracuji</a>
+        <a class="btn btn-linka" href="#jak-pracuji">Jak pracuji</a>
       </div>
     </div>
     <figure class="portret">{{ img('portret_vystrizek.png', 'Jan Cilich, realitní makléř z Teplic', sizes='(max-width: 52rem) 90vw, 40vw', eager=True) }}</figure>
@@ -72,18 +75,49 @@
   <script type="application/json" id="prodeje-data">{{ data.prodeje.body|tojson }}</script>
 </section>
 
-<section class="sekce" id="omne">
+<section class="sekce omne-sekce" id="omne">
+  {% set o = data.obsah.o_mne %}
   <div class="wrap omne">
-    <div>
-      <h2>Teplicko je můj domov</h2>
-      <p>{{ data.obsah.o_mne }}</p>
+    <div class="omne-text">
+      <p class="predtitul">O mně</p>
+      <h2>{{ o.nadpis }}</h2>
+      <blockquote class="omne-citat"><p>{{ o.citat }}</p></blockquote>
+      {% for p in o.uvod %}<p>{{ p }}</p>{% endfor %}
     </div>
-    <figure class="omne-foto">{{ img('t-ulice.jpg', 'Rozkvetlá ulice v Teplicích', sizes='(max-width: 52rem) 70vw, 30vw') }}</figure>
+    <figure class="omne-foto">{{ img('t-ulice.jpg', 'Rozkvetlá ulice v Teplicích', sizes='(max-width: 52rem) 90vw, 30vw') }}</figure>
+  </div>
+
+  <div class="wrap jak" id="jak-pracuji">
+    <div class="jak-hlava">
+      <h3 class="h-sekce">{{ o.jak_nadpis }}. <span>{{ o.jak_podnadpis }}</span></h3>
+      <p>{{ o.jak_uvod }}</p>
+    </div>
+    <ol class="pilire" role="list">
+      {% for x in o.pilire %}<li><span class="pilir-c">0{{ loop.index }}</span><h4>{{ x.nadpis }}</h4><p>{{ x.text }}</p></li>{% endfor %}
+    </ol>
+  </div>
+
+  <div class="wrap co">
+    <h3 class="h-sekce">{{ o.co_nadpis }}</h3>
+    <ul class="co-seznam" role="list">
+      {% for x in o.co %}<li><strong>{{ x.nadpis }}</strong>, {{ x.text }}</li>{% endfor %}
+    </ul>
+  </div>
+
+  <div class="wrap kdo">
+    <h3 class="h-sekce">{{ o.kdo_nadpis }}</h3>
+    <div class="kdo-text">{% for p in o.kdo %}<p>{{ p }}</p>{% endfor %}</div>
   </div>
   <div class="mozaika wrap">
     {% for f in [('t-letecky.jpg','Lázeňské Teplice z výšky','a'),('t-podzim.jpg','Altán v podzimním parku','b'),('t-namesti.jpg','Náměstí za slunečného dne','c'),('t-vecer.jpg','Park a lázně za soumraku','d'),('t-hvezdarna.jpg','Pohled na Teplicko z výšky','e'),('t-jaro.jpg','Jaro na náměstí, tulipány před domy','f'),('t-fontana.jpg','Osvětlená fontána večer','g')] %}
     <figure class="m-{{ f[2] }}">{{ img(f[0], f[1], sizes='(max-width: 52rem) 60vw, 40vw') }}</figure>
     {% endfor %}
+  </div>
+
+  <div class="wrap zaver">
+    <h3 class="h-sekce">{{ o.zaver_nadpis }}</h3>
+    <p>{{ o.zaver }}</p>
+    <a class="btn" href="#kontakt">Napsat Janovi</a>
   </div>
 </section>
 
@@ -91,7 +125,7 @@
   <div class="wrap">
     <h2>Ocenění</h2>
     <ul class="oceneni" role="list">
-      {% for o in data.obsah.oceneni %}<li><figure>{{ img(o.img, '', sizes='10rem') }}<figcaption><strong>{{ o.nazev }}</strong><span>{{ o.pozn }}</span></figcaption></figure></li>{% endfor %}
+      {% for o in data.obsah.oceneni %}<li><figure>{% if o.get('img') %}{{ img(o.img, '', sizes='10rem') }}{% else %}<span class="oceneni-cislo" aria-hidden="true">{{ o.cislo }}</span>{% endif %}<figcaption><strong>{{ o.nazev }}</strong><span>{{ o.pozn }}</span></figcaption></figure></li>{% endfor %}
     </ul>
   </div>
 </section>
@@ -102,6 +136,23 @@
         <ul class="odkazy" role="list">
       {% for o in data.obsah.odkazy %}<li><a href="{{ o.href }}" target="_blank" rel="noopener">{{ o.text }}</a></li>{% endfor %}
     </ul>
+  </div>
+</section>
+
+<section class="odmena" id="odmena">
+  {% set d = data.obsah.odmena %}
+  <div class="wrap odmena-grid">
+    <div class="odmena-castka" aria-hidden="true"><span>až</span>10&nbsp;000&nbsp;Kč</div>
+    <div class="odmena-text">
+      <p class="predtitul">Odměna za doporučení</p>
+      <h2>{{ d.nadpis }}</h2>
+      <p class="odmena-otazka">{{ d.otazka }}</p>
+      <p>{{ d.text }}</p>
+      <ul class="odmena-body" role="list">
+        {% for x in d.body %}<li><strong>{{ x.nadpis }}</strong><span>{{ x.text }}</span></li>{% endfor %}
+      </ul>
+      <a class="btn btn-odmena" href="#kontakt" data-zprava="Chci odměnu za doporučení. Znám někoho, kdo plánuje prodat: ">CHCI ODMĚNU</a>
+    </div>
   </div>
 </section>
 

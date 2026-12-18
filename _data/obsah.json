@@ -15,7 +15,62 @@
    "text": "Doprovázím Vás až do předání. Za 12 let jsem takhle dotáhl přes 450 obchodů a zatím se mi osvědčilo jedno: když se něco zadrhne, je to jen další kapitola, ne konec."
   }
  ],
- "o_mne": "Jsem realitní makléř a působím v Teplicích, Ústí nad Labem a okolí. Za dvanáct let praxe mám za sebou přes 450 úspěšných transakcí. Teplicko je můj domov, a proto mi na lidech, kteří tu prodávají nebo kupují, záleží.",
+ "o_mne": {
+  "nadpis": "Jan Cilich – Váš rodinný realitní makléř pro Ústecký kraj a okolí",
+  "citat": "„Na konci se mnou vždy všechno dobře dopadne. A jestli to dobře nedopadlo, tak to ještě není konec.“",
+  "uvod": [
+   "Jsem Jan Cilich, rodák z Teplic a realitní makléř s více než 12 lety praxe a přes 450 úspěšně dokončenými obchody. Působím pod značkou RE/MAX G8 Reality (kancelář na Mírovém náměstí v Ústí nad Labem), ale v terénu mě potkáte nejčastěji v Teplicích, Ústí nad Labem, Mostě, Litvínově, a když je třeba, jedu za klienty i do Mělníka, Prahy nebo Krkonoš.",
+   "V roce 2026 jsem byl uveden do mezinárodní síně slávy RE/MAX Hall of Fame. Neberu to jako cíl, ale jako potvrzení, že dlouhodobá poctivá práce, fér jednání a péče o klienta mají smysl."
+  ],
+  "jak_nadpis": "Jak pracuji",
+  "jak_podnadpis": "Data místo dohadů, klid místo stresu.",
+  "jak_uvod": "Prodej nebo koupě nemovitosti je pro většinu lidí jedno z největších finančních rozhodnutí v životě. Proto nevěřím na „nahazování cen od oka“, umělé slevy ani tajení prodejní ceny.",
+  "pilire": [
+   {
+    "nadpis": "Reálná cenotvorba",
+    "text": "Cenu vždy opírám o tvrdá data z cenových map, skutečně realizovaných prodejů v katastru a databáze RE/MAX. Díky tomu se nemovitost neprodává zbytečně dlouho, ale zároveň se neprodá pod cenou."
+   },
+   {
+    "nadpis": "Exkluzivní zastupování od A do Z",
+    "text": "Když do toho jdeme spolu, máte na starosti jen jediné, říct mi svou představu. Vše ostatní zařídím já, od přípravy a marketingu až po přepis energií a předání klíčů."
+   },
+   {
+    "nadpis": "Transparentní podmínky",
+    "text": "U mě vždy předem víte, za co platíte a co přesně za to dostanete. Žádná skrytá překvapení."
+   }
+  ],
+  "co_nadpis": "Co pro vás a vaši nemovitost udělám",
+  "co": [
+   {
+    "nadpis": "Profesionální tržní odhad",
+    "text": "jak pro prodej, tak jako oficiální podklad (obvyklá cena) pro dědická řízení u notáře."
+   },
+   {
+    "nadpis": "Špičková prezentace",
+    "text": "profesionální fotografie, 2D a 3D půdorysy, virtuální home staging a moderní video prezentace pro sociální sítě a realitní portály."
+   },
+   {
+    "nadpis": "Maximalizace ceny",
+    "text": "pokud je zájemců více, vedu transparentní licitaci (aukci), abyste za svou nemovitost získali to nejlepší možné."
+   },
+   {
+    "nadpis": "Bezpečný právní servis",
+    "text": "smluvní dokumentace, advokátní úschova, podání na katastr nemovitostí i dotažení složitějších návazných transakcí (např. prodej a současná koupě jiného bytu či domu)."
+   },
+   {
+    "nadpis": "Řešení technických a úředních oříšků",
+    "text": "pomohu i tam, kde je potřeba dotáhnout legalizaci stavby, věcná břemena nebo vyjednat podmínky mezi spoluvlastníky."
+   }
+  ],
+  "kdo_nadpis": "Kdo jsem, když zrovna neprodávám byty a domy",
+  "kdo": [
+   "Jsem manžel a táta dvou dětí. Když nemám v ruce telefon nebo smlouvy, nejspíš mě najdete na sportovní hale v Teplicích nebo v Krupce, kde jako hlavní trenér vedu mladší a starší elévy florbalového klubu FD Teplice.",
+   "Práce realitního makléře mě naučila spoustu věcí, které denně používám i při trénování dětí: trpělivosti, férovosti, práci pod tlakem a tomu, že nejdůležitější je týmová hra a klidná hlava. Chyba se může stát, důležité je poučit se z ní a jít dál.",
+   "Ve volném čase mě baví práce kolem domu a zahrady (včetně vlastního skleníku) a občas si rád vyčistím hlavu v lese s manželkou."
+  ],
+  "zaver_nadpis": "Chcete probrat svou nemovitost?",
+  "zaver": "Ať už potřebujete prodat, koupit, nebo jen nezávazně zjistit reálnou hodnotu své nemovitosti, ozvěte se. Rád se s vámi potkám na kávu a vše v klidu probereme."
+ },
  "reference": [],
  "odkazy": [
   {
@@ -59,7 +114,22 @@
   {
    "img": "oceneni-100-procent.png",
    "nazev": "100% Club",
-   "pozn": "REMAX"
+   "pozn": "2019, 2020, 2022, 2023, 2024, 2025, 2026"
+  },
+  {
+   "img": "oceneni-platinum-club.png",
+   "nazev": "Platinum Club",
+   "pozn": "2021"
+  },
+  {
+   "cislo": "4×",
+   "nazev": "Makléř roku kanceláře",
+   "pozn": "2016, 2017, 2018, 2021"
+  },
+  {
+   "cislo": "3.",
+   "nazev": "Makléř roku RE/MAX ČR",
+   "pozn": "3. místo, 2016"
   },
   {
    "img": "oceneni-makler-silver.png",
@@ -76,5 +146,24 @@
    "nazev": "Certifikovaný aukční specialista",
    "pozn": "REMAX Česká republika"
   }
- ]
+ ],
+ "odmena": {
+  "nadpis": "Doporučte prodávajícího a získejte odměnu až 10 000 Kč",
+  "otazka": "Máte ve svém okolí někoho, kdo plánuje prodat byt, dům nebo pozemek?",
+  "text": "Spojte nás, a já vám za doporučení vyplatím odměnu až 10 000 Kč (podle typu zakázky).",
+  "body": [
+   {
+    "nadpis": "Stačí dát tip",
+    "text": "O vše ostatní se již postarám od A do Z."
+   },
+   {
+    "nadpis": "Ověřený a férový koncept",
+    "text": "Vše nastavíme transparentně a na rovinu."
+   },
+   {
+    "nadpis": "Jistota výplaty",
+    "text": "Odměnu vyplácím po úspěšném dokončení prodeje."
+   }
+  ]
+ }
 }

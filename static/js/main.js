@@ -19,3 +19,13 @@
     });
   });
 })();
+// Tlačítko „CHCI ODMĚNU“: předvyplní zprávu ve formuláři a skočí na kontakt.
+(function () {
+  document.querySelectorAll('a[data-zprava]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var t = document.querySelector('#kontakt textarea');
+      if (t && !t.value) t.value = a.getAttribute('data-zprava');
+      setTimeout(function () { if (t) t.focus({ preventScroll: true }); }, 600);
+    });
+  });
+})();

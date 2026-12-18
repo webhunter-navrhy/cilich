@@ -205,3 +205,87 @@ a[href^="mailto:"]{display:inline-block;padding:10px 0;min-height:44px;box-sizin
 @media (max-width:52rem){.oceneni{grid-template-columns:repeat(2,1fr)}.oceneni li:first-child{grid-column:1/-1}.oceneni img{max-height:8rem}}
 ul.oceneni[role=list]{margin-top:3rem}
 ul.odkazy[role=list]{margin-top:1.75rem}
+
+/* 18. 12. 2026: 2. kolo připomínek – úvod se silnicí, O mně, odměna, ocenění */
+.hero-pozadi{inset:0 0 0 auto;width:74%}
+.hero-pozadi>div{position:absolute;inset:0}
+.hero-pozadi img{width:100%;height:100%;object-fit:cover;object-position:30% 62%;filter:saturate(.95) brightness(1.03);transform:none}
+.hp-rozmazana img{filter:blur(7px) saturate(.85) brightness(1.08);transform:scale(1.06)}
+.hp-rozmazana{-webkit-mask-image:linear-gradient(90deg,transparent 40%,#000 58%);mask-image:linear-gradient(90deg,transparent 40%,#000 58%)}
+.hero-pozadi::after{background:linear-gradient(90deg,var(--bg) 0%,rgba(244,238,226,.9) 10%,rgba(244,238,226,.35) 24%,rgba(244,238,226,0) 36%),linear-gradient(0deg,rgba(244,238,226,.4),rgba(244,238,226,0) 30%)}
+@media (max-width:52rem){
+ .hero-pozadi{inset:0 0 auto 0;width:auto;height:calc(100vw * 1.1)}
+ .hero-pozadi img{object-position:22% 60%}
+ .hp-rozmazana{-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 50%);mask-image:linear-gradient(90deg,transparent 30%,#000 50%)}
+ .hero-pozadi::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(244,238,226,0) 28%)}
+ .hero .portret{justify-content:flex-end}
+ .hero .portret img{width:70%;margin-right:-4%}
+}
+.h-sekce{font-size:clamp(1.45rem,1.1rem + 1.4vw,2.1rem);line-height:1.2;color:var(--ink);max-width:44rem}
+.h-sekce span{color:var(--accent)}
+.omne{align-items:start}
+.omne-text>p:not(.predtitul){font-size:1.1rem;line-height:1.7;margin-top:1.1rem;color:var(--text)}
+.omne-text .predtitul{margin-bottom:1rem}
+.omne-text h2{max-width:36rem}
+.omne-citat{margin:2rem 0 1.75rem;padding:0 0 0 1.25rem;border-left:3px solid var(--accent)}
+.omne-citat p{font-family:var(--head);font-size:clamp(1.25rem,1.05rem + .8vw,1.6rem);line-height:1.35;color:var(--ink);margin:0!important}
+.omne-foto{position:sticky;top:6rem}
+.jak{margin-top:clamp(4rem,9vw,7rem)}
+.jak-hlava{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:end}
+.jak-hlava p{color:var(--muted);font-size:1.05rem}
+.pilire{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.5vw,2rem);margin-top:2.5rem!important}
+.pilire li{background:var(--bg2);border-radius:.4rem;padding:clamp(1.5rem,3vw,2.25rem);border-top:3px solid var(--accent)}
+.pilir-c{font-family:var(--head);color:var(--accent);font-size:1rem}
+.pilire h4{font-family:var(--head);font-weight:400;font-size:1.35rem;line-height:1.25;margin:.6rem 0 .75rem;color:var(--ink)}
+.pilire p{color:var(--muted);font-size:1rem}
+.co{margin-top:clamp(4rem,9vw,6.5rem)}
+.co-seznam{margin-top:1.75rem!important;border-top:1px solid var(--line)}
+.co-seznam li{padding:1.15rem 0 1.15rem 2.25rem;border-bottom:1px solid var(--line);position:relative;font-size:1.05rem;color:var(--muted);max-width:54rem}
+.co-seznam li::before{content:"";position:absolute;left:.2rem;top:1.55rem;width:.85rem;height:.85rem;border:2px solid var(--accent);border-radius:50%}
+.co-seznam strong{font-weight:600;color:var(--ink)}
+.kdo{margin-top:clamp(4rem,9vw,6.5rem);display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(1.5rem,4vw,4rem)}
+.kdo-text p{font-size:1.05rem;color:var(--text)}.kdo-text p+p{margin-top:1rem}
+.mozaika{margin-top:clamp(2rem,5vw,3rem)}
+.zaver{margin-top:clamp(4rem,9vw,6rem);text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.1rem}
+.zaver .h-sekce{font-size:clamp(1.7rem,1.2rem + 2vw,2.6rem)}
+.zaver p{max-width:38rem;color:var(--muted);font-size:1.1rem}
+.zaver .btn{margin-top:.5rem}
+.oceneni{grid-template-columns:repeat(4,1fr);row-gap:clamp(2rem,4vw,3rem)}
+.oceneni figure{justify-content:flex-end;height:100%}
+.oceneni .oceneni-cislo{font-family:var(--head);font-size:clamp(4.2rem,3rem + 3vw,6rem);line-height:1;color:var(--accent);height:9.5rem;display:flex;align-items:center}
+.oceneni li:first-child{grid-column:auto}
+.odmena{background:var(--accent);color:#fff;padding:clamp(4rem,10vw,7.5rem) 0;position:relative;overflow:hidden}
+.odmena-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+.odmena-castka{font-family:var(--head);font-size:clamp(3.4rem,2rem + 6vw,7.5rem);line-height:.95;color:#fff;letter-spacing:-.01em}
+.odmena-castka span{display:block;font-size:.32em;opacity:.8;margin-bottom:.4rem}
+.odmena .predtitul{color:#fbe3d6}
+.odmena h2{font-size:clamp(1.6rem,1.15rem + 1.8vw,2.5rem);line-height:1.15;color:#fff}
+.odmena-otazka{font-family:var(--head);font-size:1.25rem;line-height:1.4;margin-top:1.4rem!important}
+.odmena-text>p{margin-top:.8rem;color:#fff}
+.odmena-body{display:grid;gap:.9rem;margin:1.75rem 0 2.25rem!important}
+.odmena-body li{display:flex;flex-direction:column;padding-left:1.25rem;border-left:2px solid rgba(255,255,255,.55)}
+.odmena-body strong{font-weight:600}
+.odmena-body span{color:#fbe3d6}
+.btn-odmena{background:#fff;color:var(--accent);border-color:#fff;letter-spacing:.06em;font-size:1.05rem;padding:.8rem 2rem}
+.btn-odmena:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.odmena :focus-visible{outline-color:#fff}
+@media (max-width:52rem){
+ .omne-foto{position:static}
+ .jak-hlava,.kdo,.odmena-grid{grid-template-columns:1fr}
+ .pilire{grid-template-columns:1fr}
+ .oceneni{grid-template-columns:repeat(2,1fr)}
+ .oceneni .oceneni-cislo{height:7rem}
+ .zaver{text-align:left;align-items:flex-start}
+}
+/* silnice ostře vlevo vedle portrétu, pod ním rozmazaná */
+.hero-pozadi{inset:0 0 0 calc(50% - 15rem);width:auto}
+.hero-pozadi img{object-position:100% 62%}
+.hp-rozmazana{-webkit-mask-image:linear-gradient(90deg,transparent 17rem,#000 24rem);mask-image:linear-gradient(90deg,transparent 17rem,#000 24rem)}
+.hero-pozadi::after{background:linear-gradient(90deg,var(--bg) 0,rgba(244,238,226,.88) 4rem,rgba(244,238,226,.3) 10rem,rgba(244,238,226,0) 14rem),linear-gradient(0deg,rgba(244,238,226,.35),rgba(244,238,226,0) 25%)}
+@media (max-width:52rem){
+ .hero-pozadi{inset:0 0 auto 0;height:calc(100vw * 1.3)}
+ .hero-pozadi img{object-position:60% 62%}
+ .hp-rozmazana{-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 42%);mask-image:linear-gradient(90deg,transparent 30%,#000 42%)}
+ .hero-pozadi::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(244,238,226,0) 30%)}
+}
+@media (min-width:52.01rem){.hero-pozadi{left:calc(50% - 12rem)}.hp-rozmazana{-webkit-mask-image:linear-gradient(90deg,transparent 14rem,#000 21rem);mask-image:linear-gradient(90deg,transparent 14rem,#000 21rem)}.hero-pod{max-width:25rem}}
