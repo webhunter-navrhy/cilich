@@ -74,11 +74,6 @@
  "reference": [],
  "odkazy": [
   {
-   "text": "Recenze na Googlu",
-   "href": "https://www.google.com/search?q=Jan+Cilich+Certifikovan%C3%BD+realitn%C3%AD+makl%C3%A9%C5%99+RE%2FMAX+G8+Reality",
-   "pozn": "hodnocení klientů"
-  },
-  {
    "text": "Reference klientů na REMAX",
    "href": "https://www.remax-czech.cz/reality/re-max-g8-reality-6/jan-cilich/",
    "pozn": "profil, reference a nabídka nemovitostí"
@@ -163,6 +158,27 @@
    {
     "nadpis": "Jistota výplaty",
     "text": "Odměnu vyplácím po úspěšném dokončení prodeje."
+   }
+  ]
+ },
+ "recenze": {
+  "hodnoceni": "5,0",
+  "href": "https://www.google.com/search?q=Jan+Cilich+Certifikovan%C3%BD+realitn%C3%AD+makl%C3%A9%C5%99+RE%2FMAX+G8+Reality",
+  "polozky": [
+   {
+    "text": "Sem přijde první recenze z Googlu, přesně tak, jak ji klient napsal.",
+    "jmeno": "Jméno klienta",
+    "ukazka": true
+   },
+   {
+    "text": "Druhá recenze. Po osmi vteřinách se sama vymění za další, šipkami se dá listovat i ručně.",
+    "jmeno": "Jméno klienta",
+    "ukazka": true
+   },
+   {
+    "text": "Třetí recenze. Když na ni návštěvník najede myší, přepínání počká, aby ji stihl dočíst.",
+    "jmeno": "Jméno klienta",
+    "ukazka": true
    }
   ]
  }

@@ -130,10 +130,26 @@
   </div>
 </section>
 
-<section class="sekce svetla" id="odkazy">
+<section class="sekce recenze-sekce" id="recenze">
+  {% set r = data.obsah.recenze %}
   <div class="wrap">
-    <h2>Recenze a kde mě najdete</h2>
-        <ul class="odkazy" role="list">
+    <div class="recenze-hlava">
+      <h2>Co o mně říkají klienti</h2>
+      <a class="recenze-skore" href="{{ r.href }}" target="_blank" rel="noopener"><strong>{{ r.hodnoceni }}</strong><span><span class="hvezdy" aria-hidden="true">★★★★★</span> Hodnocení na Googlu</span></a>
+    </div>
+    <div class="recenze" data-recenze role="group" aria-roledescription="karusel" aria-label="Recenze klientů z Googlu">
+      <ul class="recenze-pas">
+        {% for x in r.polozky %}<li class="recenze-karta"><blockquote><p>{{ x.text }}</p></blockquote><p class="recenze-kdo">{{ x.jmeno }}{% if x.get('ukazka') %}<span>Ukázka</span>{% endif %}</p></li>{% endfor %}
+      </ul>
+      <div class="recenze-ovl" hidden>
+        <button type="button" data-krok="-1" aria-label="Předchozí recenze">←</button>
+        <span class="recenze-stav"></span>
+        <button type="button" data-krok="1" aria-label="Další recenze">→</button>
+        <button type="button" class="recenze-pauza" data-pauza>Zastavit</button>
+      </div>
+    </div>
+    <h3 class="h-sekce" id="odkazy">Kde mě najdete</h3>
+    <ul class="odkazy" role="list">
       {% for o in data.obsah.odkazy %}<li><a href="{{ o.href }}" target="_blank" rel="noopener">{{ o.text }}</a></li>{% endfor %}
     </ul>
   </div>

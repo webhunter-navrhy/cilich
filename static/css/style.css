@@ -289,3 +289,33 @@ ul.odkazy[role=list]{margin-top:1.75rem}
  .hero-pozadi::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(244,238,226,0) 30%)}
 }
 @media (min-width:52.01rem){.hero-pozadi{left:calc(50% - 12rem)}.hp-rozmazana{-webkit-mask-image:linear-gradient(90deg,transparent 14rem,#000 21rem);mask-image:linear-gradient(90deg,transparent 14rem,#000 21rem)}.hero-pod{max-width:25rem}}
+
+/* 23. 12. 2026: recenze z Googlu, samy se přepínají */
+.recenze-hlava{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.5rem 3rem}
+.recenze-skore{display:flex;align-items:center;gap:1rem;text-decoration:none;min-height:44px}
+.recenze-skore strong{font-family:var(--head);font-weight:400;font-size:3rem;line-height:1;color:var(--ink)}
+.recenze-skore>span{display:grid;font-size:.95rem;color:var(--muted);text-decoration:underline;text-underline-offset:.2em}
+.recenze-skore:hover>span{color:var(--accent)}
+.hvezdy{color:var(--accent);letter-spacing:.12em;font-size:1.15rem;line-height:1.2}
+.recenze{margin:2.5rem 0 clamp(3.5rem,7vw,5.5rem);border-top:1px solid var(--line);padding-top:2.5rem}
+.recenze-pas{list-style:none;margin:0;padding:0;display:grid;gap:2.5rem}
+.recenze-karta blockquote{margin:0}
+.recenze-karta blockquote p{font-family:var(--head);font-size:clamp(1.3rem,1rem + 1.5vw,2.1rem);line-height:1.35;color:var(--ink);max-width:52rem}
+.recenze-kdo{margin-top:1.25rem;font-weight:600;display:flex;align-items:center;gap:.75rem}
+.recenze-kdo span{font-size:.85rem;color:var(--accent);border:1px solid currentColor;border-radius:.2rem;padding:.05rem .5rem}
+.recenze.bezi .recenze-karta{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s}
+.recenze.bezi .recenze-karta.je{opacity:1;visibility:visible;transition:opacity .6s ease .25s,visibility 0s}
+.recenze-ovl{display:flex;align-items:center;gap:.75rem;margin-top:2rem}
+.recenze-ovl[hidden]{display:none}
+.recenze-ovl button{min-width:44px;min-height:44px;border:1px solid var(--ink);background:none;color:var(--ink);border-radius:.2rem;font-size:1.1rem;line-height:1}
+.recenze-ovl button:hover{background:var(--ink);color:#fff}
+.recenze-ovl .recenze-pauza{border-color:transparent;font-size:.95rem;padding:0 .75rem;text-decoration:underline;text-underline-offset:.2em;margin-left:.5rem}
+.recenze-stav{min-width:3.2rem;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.recenze.bezi .recenze-karta,.recenze.bezi .recenze-karta.je{transition:none}}
+@media (min-width:52.01rem) and (max-width:76rem){
+ .hlavicka .wrap{flex-wrap:nowrap;gap:.9rem}
+ .hlavicka .logo{font-size:1.05rem;line-height:1.2}
+ .hlavicka nav{flex-wrap:nowrap;gap:.9rem}
+ .hlavicka nav a{font-size:.875rem;white-space:nowrap}
+ .hlavicka .btn{font-size:.9rem;padding:.6rem .9rem;white-space:nowrap}
+}

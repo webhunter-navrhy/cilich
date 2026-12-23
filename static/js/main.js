@@ -29,3 +29,35 @@
     });
   });
 })();
+
+// Recenze: samy se přepínají po 8 s, čekají při najetí myší, při práci z klávesnice a mimo obrazovku.
+(function () {
+  document.querySelectorAll('[data-recenze]').forEach(function (k) {
+    var karty = [].slice.call(k.querySelectorAll('.recenze-karta')), i = 0;
+    if (karty.length < 2) return;
+    var stav = k.querySelector('.recenze-stav'), pauza = k.querySelector('[data-pauza]');
+    var stoji = matchMedia('(prefers-reduced-motion: reduce)').matches, mys = false, fokus = false, videt = false, cas;
+    function ukaz(n) {
+      i = (n + karty.length) % karty.length;
+      karty.forEach(function (x, j) { x.classList.toggle('je', j === i); });
+      stav.textContent = (i + 1) + ' / ' + karty.length;
+    }
+    function plan() {
+      clearTimeout(cas);
+      pauza.textContent = stoji ? 'Přepínat samo' : 'Zastavit';
+      if (!stoji && !mys && !fokus && videt) cas = setTimeout(function () { ukaz(i + 1); plan(); }, 8000);
+    }
+    k.classList.add('bezi');
+    k.querySelector('.recenze-ovl').hidden = false;
+    k.querySelectorAll('[data-krok]').forEach(function (b) {
+      b.addEventListener('click', function () { ukaz(i + Number(b.getAttribute('data-krok'))); plan(); });
+    });
+    pauza.addEventListener('click', function () { stoji = !stoji; plan(); });
+    k.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { mys = true; plan(); } });
+    k.addEventListener('pointerleave', function () { mys = false; plan(); });
+    k.addEventListener('focusin', function (e) { fokus = e.target.matches(':focus-visible'); plan(); });
+    k.addEventListener('focusout', function () { fokus = false; plan(); });
+    new IntersectionObserver(function (z) { videt = z[z.length - 1].isIntersecting; plan(); }, { threshold: .3 }).observe(k);
+    ukaz(0); plan();
+  });
+})();
