@@ -81,7 +81,6 @@
     <div class="omne-text">
       <p class="predtitul">O mně</p>
       <h2>{{ o.nadpis }}</h2>
-      <blockquote class="omne-citat"><p>{{ o.citat }}</p></blockquote>
       {% for p in o.uvod %}<p>{{ p }}</p>{% endfor %}
     </div>
     <figure class="omne-foto">{{ img('t-ulice.jpg', 'Rozkvetlá ulice v Teplicích', sizes='(max-width: 52rem) 90vw, 30vw') }}</figure>

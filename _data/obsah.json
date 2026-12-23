@@ -17,7 +17,6 @@
  ],
  "o_mne": {
   "nadpis": "Jan Cilich – Váš rodinný realitní makléř pro Ústecký kraj a okolí",
-  "citat": "„Na konci se mnou vždy všechno dobře dopadne. A jestli to dobře nedopadlo, tak to ještě není konec.“",
   "uvod": [
    "Jsem Jan Cilich, rodák z Teplic a realitní makléř s více než 12 lety praxe a přes 450 úspěšně dokončenými obchody. Působím pod značkou RE/MAX G8 Reality (kancelář na Mírovém náměstí v Ústí nad Labem), ale v terénu mě potkáte nejčastěji v Teplicích, Ústí nad Labem, Mostě, Litvínově, a když je třeba, jedu za klienty i do Mělníka, Prahy nebo Krkonoš.",
    "V roce 2026 jsem byl uveden do mezinárodní síně slávy RE/MAX Hall of Fame. Neberu to jako cíl, ale jako potvrzení, že dlouhodobá poctivá práce, fér jednání a péče o klienta mají smysl."
@@ -29,10 +28,6 @@
    {
     "nadpis": "Reálná cenotvorba",
     "text": "Cenu vždy opírám o tvrdá data z cenových map, skutečně realizovaných prodejů v katastru a databáze RE/MAX. Díky tomu se nemovitost neprodává zbytečně dlouho, ale zároveň se neprodá pod cenou."
-   },
-   {
-    "nadpis": "Exkluzivní zastupování od A do Z",
-    "text": "Když do toho jdeme spolu, máte na starosti jen jediné, říct mi svou představu. Vše ostatní zařídím já, od přípravy a marketingu až po přepis energií a předání klíčů."
    },
    {
     "nadpis": "Transparentní podmínky",
@@ -48,10 +43,6 @@
    {
     "nadpis": "Špičková prezentace",
     "text": "profesionální fotografie, 2D a 3D půdorysy, virtuální home staging a moderní video prezentace pro sociální sítě a realitní portály."
-   },
-   {
-    "nadpis": "Maximalizace ceny",
-    "text": "pokud je zájemců více, vedu transparentní licitaci (aukci), abyste za svou nemovitost získali to nejlepší možné."
    },
    {
     "nadpis": "Bezpečný právní servis",
@@ -166,19 +157,36 @@
   "href": "https://www.google.com/search?q=Jan+Cilich+Certifikovan%C3%BD+realitn%C3%AD+makl%C3%A9%C5%99+RE%2FMAX+G8+Reality",
   "polozky": [
    {
-    "text": "Sem přijde první recenze z Googlu, přesně tak, jak ji klient napsal.",
-    "jmeno": "Jméno klienta",
-    "ukazka": true
+    "text": "Jednalo se o prodej domu + zemědělské půdy. Vše se díky panu Cilichovi prodalo rychleji než jsem očekával a za vyšší cenu. … pokud budu někdy v budoucnu řešit opět prodej/nákup nemovitosti, určitě se na něj znovu obrátím.",
+    "jmeno": "Václav Materna"
    },
    {
-    "text": "Druhá recenze. Po osmi vteřinách se sama vymění za další, šipkami se dá listovat i ručně.",
-    "jmeno": "Jméno klienta",
-    "ukazka": true
+    "text": "Pan Jan Cilich je skutečně člověk na svém místě. … Byl tady pro nás kdykoliv, vždy ochoten pomoct, najít jinou cestu, nevzdat se. Tohle není jen makléř, ale obrovský srdcař při kterém jsme kolikrát měli pocit, že bojuje pro nás víc než my sami.",
+    "jmeno": "Katarína Mytyzeková"
    },
    {
-    "text": "Třetí recenze. Když na ni návštěvník najede myší, přepínání počká, aby ji stihl dočíst.",
-    "jmeno": "Jméno klienta",
-    "ukazka": true
+    "text": "Prodej mého bytu proběhl naprosto hladce a bez jakýchkoli komplikací. … byt se nakonec skutečně prodal za částku, kterou jsme si přáli. Veškerou administrativu i komunikaci zařídil za mě, takže jsem se nemusela o nic starat.",
+    "jmeno": "Lucie Jehličková"
+   },
+   {
+    "text": "Přístup pana realitního makléře byl profesionální a vstřícný. Dokázal realizovat prodej nemovitosti, kde byly komplikované majetkové vztahy - spoluvlastnické podíly, přičemž 3 z 5 vlastníků jsou osoby trvale žijící v zahraničí. …",
+    "jmeno": "Marek Bergman"
+   },
+   {
+    "text": "S panem Cilichem jsme byli nadmíru spokojeni. Naše koupě chalupy byla náročná na vzdálenost nás všech zúčastněných, i přesto pan Cilich vždy vše v co nejkratším možném termínu zařídil. Můžeme jen vřele doporučit.",
+    "jmeno": "Bara Švandrlikova"
+   },
+   {
+    "text": "U pana Cilicha oceňujeme osobní přístup při zprostředkování pronájmu dvou bytů v diametrálně odlišných lokalitách. … Dokonce ochotně pomohl i s přepisy energií.",
+    "jmeno": "Lenka Reinberkova"
+   },
+   {
+    "text": "Po několika nepříjemných zkušenostech s realitními makléři jsem narazil na pana Cilicha. Byl jsem velmi spokojen. … O všech krocích mě informoval s předstihem a zařídil vše potřebné bez mé osobní účasti (kupoval jsem nemovitost daleko od bydliště).",
+    "jmeno": "Josef Doležal"
+   },
+   {
+    "text": "Chtěla bych moc poděkovat za vstřícnost a opravdu profesionální přístup. … je pravda, že s jeho přístupem vše vždy dobře dopadne.",
+    "jmeno": "Ivana Czornij"
    }
   ]
  }

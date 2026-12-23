@@ -30,7 +30,7 @@
   });
 })();
 
-// Recenze: samy se přepínají po 8 s, čekají při najetí myší, při práci z klávesnice a mimo obrazovku.
+// Recenze: samy se přepínají po 8 s (delší podle počtu slov), čekají při najetí myší, při práci z klávesnice a mimo obrazovku.
 (function () {
   document.querySelectorAll('[data-recenze]').forEach(function (k) {
     var karty = [].slice.call(k.querySelectorAll('.recenze-karta')), i = 0;
@@ -45,7 +45,7 @@
     function plan() {
       clearTimeout(cas);
       pauza.textContent = stoji ? 'Přepínat samo' : 'Zastavit';
-      if (!stoji && !mys && !fokus && videt) cas = setTimeout(function () { ukaz(i + 1); plan(); }, 8000);
+      if (!stoji && !mys && !fokus && videt) cas = setTimeout(function () { ukaz(i + 1); plan(); }, Math.max(8000, karty[i].textContent.split(/\s+/).length * 330));
     }
     k.classList.add('bezi');
     k.querySelector('.recenze-ovl').hidden = false;
